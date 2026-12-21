@@ -13,5 +13,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "pages#home"
-  get "/capsules", to: "capsules#index"
+  resources :capsules, only: [:index, :show]
 end

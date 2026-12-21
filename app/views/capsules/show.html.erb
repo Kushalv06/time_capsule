@@ -1,0 +1,11 @@
+<h1><%= @capsule.title %></h1>
+<p>Unlock on: <%= @capsule.unlock_on %></p>
+
+<% if @capsule.locked? %>
+  <p>This capsule is locked until <%= @capsule.unlock_on %>.</p>
+<% else %>
+  <p><%= @capsule.body %></p>
+<% end %>
+
+<p><%= link_to "Back to all capsules", capsules_path %></p>
+
