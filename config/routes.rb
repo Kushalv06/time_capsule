@@ -13,5 +13,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "pages#home"
-  resources :capsules, only: [:index, :show, :new, :create]
+  resources :capsules
 end

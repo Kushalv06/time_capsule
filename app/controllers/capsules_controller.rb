@@ -1,10 +1,11 @@
 class CapsulesController < ApplicationController
+  before_action :set_capsule, only: [ :show, :edit, :update, :destroy ]
+
   def index
     @capsules = Capsule.all
   end
 
   def show
-    @capsule = Capsule.find(params[:id])
   end
 
   def new
@@ -21,10 +22,29 @@ class CapsulesController < ApplicationController
     end
   end
 
+  def edit
+  end
+
+  def update
+    if @capsule.update(capsule_params)
+      redirect_to @capsule
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @capsule.destroy
+    redirect_to capsules_path, status: :see_other
+  end
+
   private
+
+  def set_capsule
+    @capsule = Capsule.find(params[:id])
+  end
 
   def capsule_params
     params.require(:capsule).permit(:title, :body, :unlock_on)
   end
 end
-
