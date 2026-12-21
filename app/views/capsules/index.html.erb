@@ -1,0 +1,15 @@
+<h1>All Capsules</h1>
+
+<% @capsules.each do |capsule| %>
+  <div>
+    <h2><%= capsule.title %></h2>
+    <p>Unlock on: <%= capsule.unlock_on %></p>
+
+    <% if capsule.locked? %>
+      <p>Locked until <%= capsule.unlock_on %></p>
+    <% else %>
+      <p><%= capsule.body %></p>
+    <% end %>
+  </div>
+<% end %>
+
