@@ -2,7 +2,7 @@
 
 <% @capsules.each do |capsule| %>
   <div>
-    <h2><%= capsule.title %></h2>
+    <h2><%= link_to capsule.title, capsule_path(capsule) %></h2>
     <p>Unlock on: <%= capsule.unlock_on %></p>
 
     <% if capsule.locked? %>
