@@ -1,5 +1,5 @@
 class CapsulesController < ApplicationController
-  before_action :set_capsule, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_capsule, only: [ :show, :destroy ]
 
   def index
     @capsules = case params[:filter]
@@ -26,17 +26,6 @@ class CapsulesController < ApplicationController
       redirect_to @capsule
     else
       render :new, status: :unprocessable_entity
-    end
-  end
-
-  def edit
-  end
-
-  def update
-    if @capsule.update(capsule_params)
-      redirect_to @capsule
-    else
-      render :edit, status: :unprocessable_entity
     end
   end
 

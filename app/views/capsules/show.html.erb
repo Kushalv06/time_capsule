@@ -7,9 +7,6 @@
   <p><%= @capsule.body %></p>
 <% end %>
 
-<p>
-  <%= link_to "Edit", edit_capsule_path(@capsule) %>
-</p>
 <%= button_to "Delete", capsule_path(@capsule), method: :delete, data: { turbo_confirm: "Delete this capsule?" } %>
 <p><%= link_to "Back to all capsules", capsules_path %></p>
 
