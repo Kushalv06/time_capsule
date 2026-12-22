@@ -1,11 +1,16 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  title: MyString
-  body: MyText
-  unlock_on: 2026-12-20
+locked_capsule:
+  title: Future note
+  body: Secret message for later
+  unlock_on: <%= Date.today + 10 %>
 
-two:
-  title: MyString
-  body: MyText
-  unlock_on: 2026-12-20
+unlocked_capsule:
+  title: Past note
+  body: Old memory revealed
+  unlock_on: <%= Date.today - 10 %>
+
+unlocks_today_capsule:
+  title: Today note
+  body: Ready to read today
+  unlock_on: <%= Date.today %>
