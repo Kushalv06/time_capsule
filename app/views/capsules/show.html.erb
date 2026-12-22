@@ -2,7 +2,7 @@
 <p>Unlock on: <%= @capsule.unlock_on %></p>
 
 <% if @capsule.locked? %>
-  <p>This capsule is locked until <%= @capsule.unlock_on %>.</p>
+  <p>This capsule is locked until <%= @capsule.unlock_on %> (<%= pluralize(@capsule.days_until_unlock, "day") %> left).</p>
 <% else %>
   <p><%= @capsule.body %></p>
 <% end %>

@@ -2,7 +2,14 @@ class CapsulesController < ApplicationController
   before_action :set_capsule, only: [ :show, :edit, :update, :destroy ]
 
   def index
-    @capsules = Capsule.all
+    @capsules = case params[:filter]
+    when "locked"
+      Capsule.locked
+    when "unlocked"
+      Capsule.unlocked
+    else
+      Capsule.all
+    end
   end
 
   def show
