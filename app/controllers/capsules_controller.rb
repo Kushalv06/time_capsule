@@ -23,7 +23,7 @@ class CapsulesController < ApplicationController
     @capsule = Capsule.new(capsule_params)
 
     if @capsule.save
-      redirect_to @capsule
+      redirect_to @capsule, notice: "Capsule sealed until #{@capsule.unlock_on}."
     else
       render :new, status: :unprocessable_entity
     end
@@ -31,7 +31,7 @@ class CapsulesController < ApplicationController
 
   def destroy
     @capsule.destroy
-    redirect_to capsules_path, status: :see_other
+    redirect_to capsules_path, notice: "Capsule deleted.", status: :see_other
   end
 
   private
