@@ -1,6 +1,8 @@
 require "test_helper"
 
 class CapsulesControllerTest < ActionDispatch::IntegrationTest
+  setup { sign_in_as(users(:one)) }
+
   test "index renders all capsules and hides locked body" do
     get capsules_url
     assert_response :success
@@ -88,4 +90,3 @@ class CapsulesControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 end
-
